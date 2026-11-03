@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baixar Prehe</title>
+  </head>
+  <body>
+    <h1>Baixe o Prehe</h1>
+    <p>Escolha sua loja:</p>
+    <a id="android">Google Play</a>
+    <a id="ios">App Store</a>
+
+    <script>
+      const PLAY_STORE =
+        "https://play.google.com/store/apps/details?id=com.victorpagnozi.minhasfinancas";
+      const APP_STORE = "https://apps.apple.com/br/app/minhas-finan%C3%A7as/id6785079349";
+
+      document.getElementById("android").href = PLAY_STORE;
+      document.getElementById("ios").href = APP_STORE;
+
+      const ua = navigator.userAgent;
+      const isAndroid = /Android/i.test(ua);
+      const isIOS =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      if (isAndroid) {
+        window.location.replace(PLAY_STORE);
+      } else if (isIOS) {
+        window.location.replace(APP_STORE);
+      }
+    </script>
+  </body>
+</html>
